@@ -190,6 +190,12 @@ function update_dev_tools() {
     # カレントディレクトリの mise.toml を読み込まないよう、$HOME で実行する
     mise -C "$HOME" bootstrap packages upgrade --yes
     mise -C "$HOME" upgrade
+
+    # --parallel のジョブが終わったあともシェルに残らないよう、サブシェルで実行する
+    (zinit update --all --parallel --no-pager --quiet)
+
+    # zsh-completions の更新で消えた補完へのリンクが残って compinit がエラーになるので、消す
+    zinit cclear
 }
 
 # g++でコンパイルエラーになったため、それ回避するための設定。
