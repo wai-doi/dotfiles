@@ -186,6 +186,12 @@ function wt() {
     fi
 }
 
+function update_dev_tools() {
+    # カレントディレクトリの mise.toml を読み込まないよう、$HOME で実行する
+    mise -C "$HOME" bootstrap packages upgrade --yes
+    mise -C "$HOME" upgrade
+}
+
 # g++でコンパイルエラーになったため、それ回避するための設定。
 # 参考: https://qiita.com/ikoanymg/items/b108e97093b50662673d
 export SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
