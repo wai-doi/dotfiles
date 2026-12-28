@@ -6,6 +6,9 @@ fi
 export HISTSIZE=100000
 export SAVEHIST=1000000
 
+# git などのメッセージを英語にする
+export LC_MESSAGES=C
+
 # iTerm2 CSI u 対応
 # Codex CLI で勝手に文字が入ることを防ぐために Iterm の設定で「Report keys using CSI u」を有効にしている
 # https://zenn.dev/woo_noo/articles/58002018de3061
